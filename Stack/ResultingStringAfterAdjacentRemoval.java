@@ -4,22 +4,20 @@ import java.util.function.UnaryOperator;
 public class ResultingStringAfterAdjacentRemoval {
 
     public String resultingString(String s) {
-        boolean isCharRemoved = false;
         StringBuilder builder = new StringBuilder();
         for (char character : s.toCharArray()) {
-            if (!builder.isEmpty()) {
+            if (builder.isEmpty())
+                builder.append(character);
+            else if (!builder.isEmpty()) {
                 char lastChar = builder.charAt(builder.length() - 1);
                 byte peekChar = (byte) lastChar, currentChar = (byte) character;
                 boolean specialCondition = (lastChar == 'a' && character == 'z')
                         || (lastChar == 'z' && character == 'a');
-                if ((Math.abs(peekChar - currentChar) == 1) || specialCondition) {
+                if ((Math.abs(peekChar - currentChar) == 1) || specialCondition)
                     builder.deleteCharAt(builder.length() - 1);
-                    isCharRemoved = true;
-                }
+                else
+                    builder.append(character);
             }
-            if (!isCharRemoved)
-                builder.append(character);
-            isCharRemoved = false;
         }
         return builder.toString();
     }
